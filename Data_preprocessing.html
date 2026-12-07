@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Data Cleaning and Validation</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Load Libraries</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Import Libraries
+import warnings; warnings.filterwarnings('ignore')
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import (
+    train_test_split, StratifiedKFold, cross_val_score,
+    cross_val_predict, RandomizedSearchCV, cross_validate,
+)
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler, RobustScaler, MinMaxScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import (
+    RandomForestClassifier, GradientBoostingClassifier,
+    HistGradientBoostingClassifier,
+)
+from sklearn.metrics import (
+    classification_report, confusion_matrix, ConfusionMatrixDisplay,
+    roc_auc_score, roc_curve, average_precision_score, precision_recall_curve,
+    f1_score, fbeta_score, precision_score, recall_score, balanced_accuracy_score,
+)
+
+from imblearn.pipeline import Pipeline as ImbPipeline
+from imblearn.over_sampling import SMOTE, RandomOverSampler, ADASYN
+from imblearn.under_sampling import RandomUnderSampler
+from imblearn.combine import SMOTETomek
+
+RANDOM_STATE = 42
+np.random.seed(RANDOM_STATE)
+sns.set_style('whitegrid')</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Load Datasets</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>train = pd.read_csv('Train (1).csv') 
+
+test = pd.read_csv('Test.csv')
+
+print ("Train Shape:", train.shape)
+print ("Test Shape:", test.shape)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Train Shape: (3146, 13)
+Test Shape: (1030, 12)
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># 1. Missing values 
+print("1. Missing values — train:", train.isna().sum().sum(),
+      "| test:", test.isna().sum().sum())
+
+# 2. Duplicate IDs 
+print("2. Duplicate IDs — train:", train['ID'].duplicated().sum(),
+      "| test:", test['ID'].duplicated().sum())
+
+# 3. ID structure 
+print("3. ID lengths:", train['ID'].str.len().value_counts().to_dict())
+print("   ID first 3 chars:", train['ID'].str[:3].value_counts().to_dict())
+
+# 4. Temperature-order violations
+bad_temp = ((train['min_temperature'] &gt; train['avg_temperature'] + 0.01) |
+            (train['avg_temperature'] &gt; train['max_temperature'] + 0.01)).sum()
+print("4. Temperature-order violations:", int(bad_temp))
+
+# 5. Domain range checks 
+print("5. Age range:", (train['age'].min(), train['age'].max()),
+      f"| age==0: {(train['age']==0).sum()} rows ({train['age'].eq(0).mean()*100:.1f}%)")
+print("   Precipitation range:", (train['precipitation'].min(), train['precipitation'].max()))
+print("   Latitude train range:", (train['latitude'].min(), train['latitude'].max()))
+print("   Latitude test  range:", (test['latitude'].min(), test['latitude'].max()))
+
+# 6. Train/test column alignment 
+print("6. Common columns:", len(set(train) &amp; set(test)),
+      "| Train-only:", list(set(train) - set(test)),
+      "| Test-only :", list(set(test) - set(train)))
+
+# 7. Category consistency 
+for col in ['zone', 'gender']:
+    train_set = set(train[col].unique())
+    test_set  = set(test[col].unique())
+    new_in_test = test_set - train_set
+    print(f"7. {col:8s} | train {len(train_set):2d} | test {len(test_set):2d} | "
+          f"new in test: {new_in_test if new_in_test else 'none'}")
+
+# 8. Date validity 
+dates = pd.to_datetime(train['deathdate'], errors='coerce')
+print("8. Invalid dates:", dates.isna().sum(),
+      "| Range:", dates.min().date(), "to", dates.max().date(),
+      "| Future:", (dates &gt; pd.Timestamp.today()).sum())
+
+# 9. Feature-identical duplicates 
+feature_cols = [c for c in train.columns if c not in ('ID', 'is_climate_sensitive')]
+print("9. Feature-identical duplicate rows:",
+      train.duplicated(subset=feature_cols, keep=False).sum())
+
+# PASS/FAIL table 
+def check(name, condition, detail=''):
+    return {'check': name, 'status': 'PASS' if condition else 'FAIL', 'detail': detail}
+
+validation_rows = [
+    check('No missing values',
+          train.isna().sum().sum() == 0 and test.isna().sum().sum() == 0),
+    check('No duplicate IDs',
+          train['ID'].duplicated().sum() == 0 and test['ID'].duplicated().sum() == 0),
+    check('Target present in train only',
+          'is_climate_sensitive' in train.columns and
+          'is_climate_sensitive' not in test.columns),
+    check('Column alignment',
+          set(test.columns).issubset(set(train.columns))),
+    check('Temperature order (min ≤ avg ≤ max)', bad_temp == 0),
+    check('Age in [0, 120]',
+          train['age'].between(0, 120).all(),
+          f"range {train['age'].min()}–{train['age'].max()}"),
+    check('Precipitation non-negative',
+          (train['precipitation'] &gt;= 0).all()),
+    check('Train/test ID overlap zero',
+          len(set(train['ID']) &amp; set(test['ID'])) == 0,
+          f"overlap {len(set(train['ID']) &amp; set(test['ID']))}"),
+    check('ID length consistent (11)',
+          (train['ID'].str.len() == 11).all(),
+          f"non-11: {(train['ID'].str.len() != 11).sum()}"),
+    check('No new "zone" values in test',
+          set(test['zone'].unique()).issubset(set(train['zone'].unique())),
+          f"new: {set(test['zone'].unique()) - set(train['zone'].unique()) or 'none'}"),
+    check('No new "gender" values in test',
+          set(test['gender'].unique()).issubset(set(train['gender'].unique())),
+          f"new: {set(test['gender'].unique()) - set(train['gender'].unique()) or 'none'}"),
+    check('All deathdates parse',
+          dates.isna().sum() == 0,
+          f"unparseable: {dates.isna().sum()}"),
+    check('No future deathdates',
+          (dates &gt; pd.Timestamp.today()).sum() == 0,
+          f"future: {(dates &gt; pd.Timestamp.today()).sum()}"),
+    check('No feature-identical duplicate rows',
+          train.duplicated(subset=feature_cols, keep=False).sum() == 0,
+          f"dupes: {train.duplicated(subset=feature_cols, keep=False).sum()}"),
+    check('Target has both classes',
+          train['is_climate_sensitive'].nunique() == 2),
+]
+validation_df = pd.DataFrame(validation_rows)
+display(validation_df)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">1. Missing values — train: 0 | test: 0
+2. Duplicate IDs — train: 0 | test: 0
+3. ID lengths: {11: 3146}
+   ID first 3 chars: {'ID_': 3146}
+4. Temperature-order violations: 0
+5. Age range: (np.float64(0.0), np.float64(110.0)) | age==0: 1112 rows (35.3%)
+   Precipitation range: (np.float64(0.0), np.float64(16.606523))
+   Latitude train range: (np.float64(0.0898191), np.float64(1.1878917))
+   Latitude test  range: (np.float64(-0.5902112), np.float64(0.7254216))
+6. Common columns: 12 | Train-only: ['is_climate_sensitive'] | Test-only : []
+7. zone     | train  2 | test  2 | new in test: none
+7. gender   | train  2 | test  2 | new in test: none
+8. Invalid dates: 0 | Range: 2007-10-02 to 2022-12-13 | Future: 0
+9. Feature-identical duplicate rows: 4
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>check</th>
+      <th>status</th>
+      <th>detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>No missing values</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>No duplicate IDs</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Target present in train only</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Column alignment</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Temperature order (min ≤ avg ≤ max)</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Age in [0, 120]</td>
+      <td>PASS</td>
+      <td>range 0.0–110.0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Precipitation non-negative</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Train/test ID overlap zero</td>
+      <td>PASS</td>
+      <td>overlap 0</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>ID length consistent (11)</td>
+      <td>PASS</td>
+      <td>non-11: 0</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>No new "zone" values in test</td>
+      <td>PASS</td>
+      <td>new: none</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>No new "gender" values in test</td>
+      <td>PASS</td>
+      <td>new: none</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>All deathdates parse</td>
+      <td>PASS</td>
+      <td>unparseable: 0</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>No future deathdates</td>
+      <td>PASS</td>
+      <td>future: 0</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>No feature-identical duplicate rows</td>
+      <td>FAIL</td>
+      <td>dupes: 4</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Target has both classes</td>
+      <td>PASS</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><strong>Cleaning decisions</strong><br><br>- No missing values in either split (0 across both).<br>- No duplicate IDs, no temperature-order violations.<br>- nage = 0 appears in 35.3% of training rows (1,112 out of 3,146), almost certainly a placeholder for "unknown," not a true neonate.<br><br>  We keep it as is in the model and add an explicit age is zero flag in feature engineering so the model can learn whether "unknown age" correlates with climate sensitivity. We flag it for the data owner as a data-quality concern.<br><br>The only column exclusive to train is the target, expected.<br>Latitude in train ranges 0.09–1.19, but in test ranges from 0.59 to 0.72. The test set includes locations outside the training footprint.<br><br>precipitation is right-skewed (median ≈ 1.0, max 16.6). Log transformation may improve linear-model performance; tree models handle the skew natively.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># EXPORT CLEANED DATASETS
+
+from pathlib import Path
+
+# Define the project folder
+PROJECT_ROOT = Path.cwd()
+
+# Define the processed data folder
+PROCESSED_DIR = PROJECT_ROOT 
+
+# Create the folder 
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+train.to_csv(
+    PROCESSED_DIR / 'train_clean.csv',
+    index=False
+)
+
+test.to_csv(
+    PROCESSED_DIR / 'test_clean.csv',
+    index=False
+)
+
+print("Cleaned datasets successfully exported.")
+
+print("Files saved:")
+print(PROCESSED_DIR / 'train_clean.csv')
+print(PROCESSED_DIR / 'test_clean.csv')</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Cleaned datasets successfully exported.
+Files saved:
+C:\Users\user\Downloads\DSA 2.0-20261116T141221Z-1-001\DSA 2.0\Climate Risk and Health Prediction\train_clean.csv
+C:\Users\user\Downloads\DSA 2.0-20261116T141221Z-1-001\DSA 2.0\Climate Risk and Health Prediction\test_clean.csv
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
